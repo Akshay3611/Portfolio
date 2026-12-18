@@ -549,7 +549,7 @@ export function initTrack(container, state) {
   const kerbMat = new THREE.MeshStandardMaterial({ map: kerbMap, color: 0xb8b8b0, roughness: 0.6, envMapIntensity: 0.12, side: THREE.DoubleSide });
   const runoff = asphalt(false);
   const runoffMat = new THREE.MeshStandardMaterial({ ...runoff, color: 0x6d7266, roughness: 1, envMapIntensity: 0.15, side: THREE.DoubleSide });
-  const adItems = [['AKSHAY KUMAR', '#d2ff00'], ['SOFTWARE ENGINEER', '#f2f1e9'], ['ENT-GPT', '#d2ff00'], ['RAG · SLMs', '#f2f1e9']];
+  const adItems = [['AKSHAY KUMAR', '#d2ff00'], ['SOFTWARE ENGINEER', '#f2f1e9'], ['CAPTIVE AI', '#d2ff00'], ['RAG · SLMs', '#f2f1e9']];
   const adFont = '900 84px "Big Shoulders Display", Impact, sans-serif', adGap = 90;
   const adMeasure = document.createElement('canvas').getContext('2d');
   adMeasure.font = adFont;

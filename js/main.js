@@ -310,8 +310,9 @@ function initScroll() {
   const lines = $$('.contact__line');
   lines.forEach((line) => {
     const chars = splitChars(line);
-    gsap.from(chars, {
-      yPercent: 100, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.025,
+    // explicit end values: .ch has a CSS transform transition, which makes gsap.from() read a wrong end position
+    gsap.fromTo(chars, { yPercent: 100, y: 0, opacity: 0 }, {
+      yPercent: 0, y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: { each: 0.025 }, clearProps: 'transform',
       scrollTrigger: { trigger: line, start: 'top 90%' },
     });
     chars.forEach((c) => c.addEventListener('pointerenter', () => {
@@ -323,7 +324,7 @@ function initScroll() {
   // footer signature write-on
   gsap.fromTo('.footer__sign', { clipPath: 'inset(0 100% 0 0)' }, {
     clipPath: 'inset(0 0% 0 0)', ease: 'none',
-    scrollTrigger: { trigger: '.footer', start: 'top 95%', end: 'bottom bottom', scrub: true },
+    scrollTrigger: { trigger: '.footer', start: 'top 95%', end: 'bottom bottom+=60', scrub: true },
   });
 }
 
@@ -417,7 +418,7 @@ async function boot() {
     .to(heroWordChars, { yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: 0.05 }, '-=0.5')
     .to(heroTitleWords, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.05 }, '-=1.0')
     .to(['.nav', '.hero__right', '.hero__left .eyebrow', '.hero__scroll'], { opacity: 1, duration: 0.8, stagger: 0.08 }, '-=1.0')
-    .to('.hero__signature', { clipPath: 'inset(0 0% 0 0)', duration: 1.8, ease: 'power2.inOut' }, '-=0.4');
+    .to('.hero__signature', { clipPath: 'inset(-50% -10% -50% -10%)', duration: 1.8, ease: 'power2.inOut' }, '-=0.4');
 }
 
 boot();

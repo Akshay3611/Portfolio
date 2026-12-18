@@ -5,9 +5,10 @@ const TECH = [
   'React 19', 'Tailwind', 'Node.js', 'Express', 'Python', 'LangChain', 'Llama-2', 'RAG',
   'Vector Search', 'SLMs', 'DistilBERT', 'Node-NLP', 'MediaPipe', 'Streamlit', 'MySQL', 'MongoDB',
   'Docker', 'Linux', 'JWT', 'TOTP', 'LDAP', 'Azure AD', 'AWS IAM', 'GCP', 'HTML', 'CSS',
-  'Prompt Eng.', 'Active Directory',
+  'Prompt Eng.', 'Active Directory', 'TypeScript', 'Pydantic', 'Ollama', 'Azure OpenAI', 'LoRA / QLoRA',
+  'Quantization', 'AI Agents', 'Embeddings', 'Hugging Face', 'Redis', 'GitHub Actions', 'Azure Pipelines',
 ];
-const HOT = new Set(['React 19', 'Node.js', 'Python', 'RAG', 'LangChain', 'SLMs']);
+const HOT = new Set(['React 19', 'Node.js', 'Python', 'RAG', 'LangChain', 'SLMs', 'AI Agents', 'Ollama', 'Pydantic']);
 
 function makeLabel(text, hot) {
   const c = document.createElement('canvas');
